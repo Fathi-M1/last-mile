@@ -1,0 +1,67 @@
+<!--LASTMILE--><!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Mile &middot; Makati to BGC</title>
+<link rel="icon" href="data:,">
+<style>{{CSS}}</style>
+</head><body>
+<header>
+<h1><svg viewBox="0 0 19 21" aria-hidden="true">
+<path d="M9 0h1v2h1v2h1v2h7v1h-1v1h-2v1h-1v1h-1v2h1v2h1v2h-2v-1h-2v-1h-2v-1H9v1H7v1H5v1H3v-2h1v-2h1v-2H4V9H3V8H1V7H0V6h7V4h1V2h1zM2 17h2v2H3v2H1v-2h1zm13 0h2v2h1v2h-2v-2h-1z"/>
+<path fill="#192117" d="M9 5h1v3h3v1h-2v2H8V9H6V8h3z"/>
+</svg>LAST MILE</h1>
+<p>Deliver the cartridge to Shipmas before 1 PM.</p>
+<button id="sound" aria-pressed="false"><i></i>Sound</button>
+<button id="about">About</button>
+</header>
+<main>
+<section id="console" aria-label="Game Boy">
+<canvas width="160" height="144" aria-label="Last Mile game"></canvas>
+<div id="controls">
+<div id="pad">
+<button data-key="4" aria-label="Up"></button>
+<button data-key="2" aria-label="Left"></button>
+<button data-key="1" aria-label="Right"></button>
+<button data-key="8" aria-label="Down"></button>
+</div>
+<button data-key="128">Start</button>
+<button data-key="32">B</button>
+<button data-key="16">A</button>
+</div>
+<div id="keys">Arrows / Ride &nbsp; Enter / Start &nbsp; Z / Boost &nbsp; X / Brake</div>
+<a id="jump" href="#files">One file &nbsp; / &nbsp; HTML + GB + PNG + ZIP &nbsp; &darr;</a>
+</section>
+<section id="atlas" aria-label="Route map">
+<div id="legs"></div>
+<svg id="map" viewBox="0 0 64 64" role="img" aria-label="Street map and live route"></svg>
+<div id="fix"><span id="coords"></span><span>Goal</span></div>
+</section>
+</main>
+<h2 id="win" hidden role="status">You delivered the file you're playing.</h2>
+<section id="files">
+<h2>Open this file as <small id="size"></small></h2>
+<div id="formats"></div>
+<label><input id="skip" type="checkbox">Unlock all</label>
+</section>
+<section id="layout"></section>
+<footer>SHA-256 <code id="sha"></code><button id="privacy">Privacy</button></footer>
+<dialog aria-labelledby="topic">
+<button aria-label="Close">&times;</button>
+<h2 id="topic"></h2>
+<div id="story">
+<img id="label" width="160" height="144" alt="Last Mile cartridge label decoded from the running file">
+<p>Ride from Makati to Bonifacio High Street. Follow the bright dots to each flag. Hold A to accelerate or B to brake. A parol saves ten seconds; traffic costs fifteen.</p>
+<p>One file, four readers. Your browser loads a Game Boy emulator from inside the cartridge. A PNG viewer skips the game to show the label. A ZIP reader starts at the end and finds the source.</p>
+<p>Built with Codex for Shipmas Manila. The finish is a game marker, not a confirmed venue.</p>
+<small>Code: MIT license<br>Map: (c) OpenStreetMap contributors, ODbL</small>
+</div>
+<p id="policy">No cookies, analytics or tracking. The page only fetches itself. The map, sound and game run locally. Nothing about your ride leaves this device.</p>
+</dialog>
+<script>
+{{EMU}}
+const levels={{LEVELS}};
+{{MAP}}
+{{LAYOUT}}
+{{UI}}
+</script><plaintext hidden>

@@ -1,0 +1,4 @@
+Pillow==13.0.0
+pyboy==2.9.0
+pytest==9.2.0
+requests==2.34.2

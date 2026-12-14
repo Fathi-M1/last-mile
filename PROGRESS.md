@@ -1,0 +1,18 @@
+# LAST MILE handoff
+M1 planning: read AGENTS.md, wrote PLAN.md. Python 3.12.4; pyboy, pytest and RGBDS missing. No tests yet. Next: local dependencies, dummy four-way pack test, CPU conformance. All dependencies/caches local; do not commit or push.
+
+M1 container implemented: tools/pack.py, verify.py, tests/test_pack.py. Global target = zeroed sum + 1020 mod 65536; each slack byte complements one CRC byte, no search needed. `gh release download v1.0.4 -R gbdev/rgbds` extracted .rgbds. First pytest invocation preceded install (No module named pytest). Next: finish local dependency install, prove dummy, run Blargg.
+
+M1 dummy gate PASS: `.venv\Scripts\python -m pytest -q -s --tb=short tests/test_pack.py` 1 passed (SDL warning); PC $150, PNG + ZIP, Chromium shell text OK. Full channel crashed during install; use default headless with --disable-gpu. Blargg ROM in tests/roms via gh api retrio/gb-test-roms. Next: CPU conformance, real OSM pipeline, RGBDS game (interfaces PLAN.md).
+
+M1 CPU gate PASS: `node tests/cpu.js` Passed all tests 01..11, 3196 frames 1.749s 1827.0 fps (uncapped), MBC1, LCD, joypad, timer, audio samples. `pytest -q tests/test_maps.py` 1 passed. 2533 OSM ways in compact data/osm/manila.json; raw responses in build/osm. Paseo de Roxas -> Gil Puyat -> Kalayaan Overpass -> 32nd Street. Next: RGBDS game, UI integration, stage and verify actual release.
+
+M1 candidate: assembly, tiles, web UI integrated including early M2/3 mechanics, sound and unlocks. `python tools/build.py --repack` passed static release/debug checks (42655 bytes spare at this iteration). `tools/osm_fetch.py` restored original responses to data/osm/raw; only the reproducible compact extract goes in the ZIP. No deploy yet. Next: PyBoy full route + differential, Playwright review, reproducibility gate.
+
+M1 game gate PASS: first differential showed traffic depended on time spent in title (WRAM frame mismatch +67). Reset frame seed at gameplay, sync both engines at LY=0 on second gameplay update after LCD restart. `python tools/build.py --repack` + `.venv\Scripts\python -m pytest -qs tests/test_game.py` 4 passed, LCD hashes matched frames 60/300/1200; uncapped 863 fps. Release drive 12:46:47 with 9 stars; debug, late and retry green. Next: browser checks, inspect screenshots, verify extracted rebuild.
+
+M1 RELEASED to deploy/ and snapshots/m1/: `python tools/build.py --m1` 6 passed (SDL warning), Blargg 11/11, extracted rebuild identical, Chromium desktop and phone passed. SHA ccb98c0d23ec99dc0b56357659ab60193777402fc8751caeea4f18c7197a7db8. Reviewed desktop title and phone ride. M2 next: bring dotted guidance onto handheld (map below fold on phone), verify real browser win/unlocks, publish M2. Never overwrite snapshot.
+
+M2 RELEASED: `python tools/build.py` 6 passed (SDL warning), extracted ZIP identical, Chromium desktop/phone real 3-leg drive + progressive unlocks and reveal passed, 9 parols. SHA 76286c5a6a3632ccbbf7b484033c63ea4786bda803e5779cc3b9dbb38ee1c730. Reviewed phone win and BGC. Road paint bit 7, masked in physics. Retry caps at 12:46/12:52 to avoid impossible checkpoints. Next M3: runtime byte map and label art, Firefox/WebKit mobile/desktop, docs and final clean proof.
+
+M3 COMPLETE. `python tools/build.py` verified and published deploy/. Second `python tools/build.py --repack` matched. SHA-256 337e17f78da9af1ea23b210945f7cb763dcb66128f86cc4f838fbbbad9b43f5d. Four deploy copies identical. snapshots/m1 remains the earlier M1 hash ccb98c0d23ec99dc0b56357659ab60193777402fc8751caeea4f18c7197a7db8. Free ROM slack 26722 bytes. L2 corridor: Paseo de Roxas, Senator Gil J. Puyat Avenue, Kalayaan Overpass, 32nd Street. Playwright WebKit has no AudioContext; Chromium and Firefox audio passed. No further build step.
